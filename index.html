@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>Class 11 Math Master – CBSE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07040f;--bg2:#0d0818;--bg3:#130c22;--surface:#1a1030;--surface2:#201540;--border:rgba(168,85,247,0.18);--accent:#a855f7;--accent2:#06b6d4;--accent-glow:rgba(168,85,247,0.22);--green:#10d988;--red:#f43f5e;--yellow:#fbbf24;--orange:#fb923c;--text:#e8d5ff;--text2:#9d7ec9;--text3:#5a3d80}
+[data-theme="light"]{--bg:#faf5ff;--bg2:#f3e8ff;--bg3:#ede0ff;--surface:#fff;--surface2:#faf5ff;--border:rgba(168,85,247,0.22);--accent:#9333ea;--accent2:#0891b2;--text:#1e0a3c;--text2:#6d28d9;--text3:#9d7ec9}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:5px}
+button,input,textarea,select{font-family:'DM Sans',sans-serif}
+#splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
+#splash.hide{opacity:0;pointer-events:none}
+.spl-icon{font-size:4rem;margin-bottom:10px;animation:sfloat 2s ease-in-out infinite}
+@keyframes sfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.spl-title{font-family:'DM Serif Display',serif;font-size:2.2rem;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.spl-sub{font-size:.85rem;color:var(--text3);margin-bottom:40px;letter-spacing:2px;text-transform:uppercase}
+.spl-bar{width:200px;height:3px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.spl-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:3px;animation:sload 2s ease forwards}
+@keyframes sload{to{width:100%}}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:500;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(7,4,15,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+[data-theme="light"] .navbar{background:rgba(250,245,255,0.88)}
+.nav-brand{display:flex;align-items:center;gap:8px;cursor:pointer;font-family:'DM Serif Display',serif;font-size:1.15rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-icon-box{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1rem}
+.nav-right{display:flex;gap:7px;align-items:center}
+.nbtn{height:34px;padding:0 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--text2);font-size:.76rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .2s}
+.nbtn:hover{background:rgba(168,85,247,.12);border-color:var(--accent);color:var(--accent)}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:500;background:var(--bg2);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:6px 0 10px}
+.bni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 8px;color:var(--text3);font-size:.57rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;transition:all .2s;border-radius:10px}
+.bni svg{width:20px;height:20px;transition:all .2s}
+.bni.on,.bni:hover{color:var(--accent)}.bni.on svg,.bni:hover svg{transform:translateY(-2px)}
+.bni-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);margin:0 auto;opacity:0;transition:.2s}.bni.on .bni-dot{opacity:1}
+.pg{display:none;padding:58px 0 72px;animation:pgin .3s ease}.pg.on{display:block}
+@keyframes pgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{padding:22px 16px 26px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--bg) 0%,var(--bg3) 100%)}
+.hero-orb1{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.12) 0%,transparent 70%);top:-100px;right:-80px;pointer-events:none}
+.hero-orb2{position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.08) 0%,transparent 70%);bottom:-50px;left:-50px;pointer-events:none}
+.mf{position:absolute;font-family:'JetBrains Mono',monospace;color:rgba(168,85,247,.15);font-size:1.2rem;font-weight:600;pointer-events:none;animation:mfloat 4s ease-in-out infinite}
+@keyframes mfloat{0%,100%{transform:translateY(0) rotate(0deg);opacity:.15}50%{transform:translateY(-8px) rotate(5deg);opacity:.3}}
+.hero-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.35);border-radius:20px;padding:4px 13px;font-size:.68rem;font-weight:700;color:var(--accent);letter-spacing:.8px;text-transform:uppercase;margin-bottom:14px}
+.pdot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-h1{font-family:'DM Serif Display',serif;font-size:2rem;line-height:1.15;margin-bottom:8px}
+.hero-h1 .g{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-p{font-size:.83rem;color:var(--text2);line-height:1.65;margin-bottom:20px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 6px;text-align:center}
+.stat-n{font-size:1.1rem;font-weight:800;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.stat-l{font-size:.58rem;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.qa{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.qa:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 28px var(--accent-glow)}
+.qa-icon{font-size:1.7rem;margin-bottom:6px}.qa-t{font-size:.82rem;font-weight:700;margin-bottom:2px;color:var(--text)}.qa-s{font-size:.65rem;color:var(--text3)}
+.qa-arr{position:absolute;top:12px;right:12px;width:22px;height:22px;background:rgba(168,85,247,.12);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--accent);transition:.2s}
+.qa:hover .qa-arr{background:var(--accent);color:#fff}
+.sec-hd{font-family:'DM Serif Display',serif;font-size:1.1rem;padding:0 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:var(--text)}
+.sec-hd::before{content:'';width:3px;height:18px;background:linear-gradient(var(--accent),var(--accent2));border-radius:2px}
+.ch-list{padding:0 16px;display:flex;flex-direction:column;gap:8px}
+.ch-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:13px 14px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .25s;position:relative}
+.ch-item:hover{border-color:var(--accent);transform:translateX(5px);box-shadow:0 4px 24px var(--accent-glow)}
+.ch-badge{width:44px;height:44px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.95rem;color:#fff}
+.ch-info{flex:1;min-width:0}
+.ch-name{font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-meta{font-size:.64rem;color:var(--text3);display:flex;gap:10px}
+.ch-prog{flex-shrink:0;position:relative;width:38px;height:38px}.ch-prog svg{transform:rotate(-90deg)}
+.ch-prog-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:700;color:var(--green)}
+.bm-star{position:absolute;top:10px;right:10px;font-size:.75rem;opacity:.35;cursor:pointer;transition:.2s}.bm-star.on{opacity:1;color:var(--yellow)}
+.ch-hero{padding:58px 16px 20px;position:relative;overflow:hidden;min-height:148px;display:flex;flex-direction:column;justify-content:flex-end}
+.ch-hero-back{position:absolute;inset:0;background:linear-gradient(135deg,#1a0840,#091a2a)}
+.ch-hero-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.25) 0%,transparent 70%);top:-100px;right:-80px}
+.ch-back-btn{position:absolute;top:66px;left:14px;z-index:2;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:6px 12px;cursor:pointer;color:#fff;font-size:.74rem;font-weight:600;display:flex;align-items:center;gap:5px;backdrop-filter:blur(10px);transition:.2s}
+.ch-back-btn:hover{background:rgba(255,255,255,.22)}
+.ch-hero-formula{position:absolute;bottom:16px;right:16px;z-index:2;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(255,255,255,.2)}
+.ch-hero-emoji{font-size:2rem;margin-bottom:5px;position:relative;z-index:2}
+.ch-hero-title{font-family:'DM Serif Display',serif;font-size:1.3rem;color:#fff;position:relative;z-index:2}
+.ch-hero-sub{font-size:.74rem;color:rgba(255,255,255,.55);margin-top:3px;position:relative;z-index:2}
+.ch-actions{display:flex;gap:7px;margin-top:12px;position:relative;z-index:2}
+.ch-act-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:6px 12px;cursor:pointer;color:#fff;font-size:.71rem;font-weight:600;transition:.2s}
+.ch-act-btn:hover{background:rgba(255,255,255,.25)}
+.tabs-bar{display:flex;overflow-x:auto;scrollbar-width:none;background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:58px;z-index:100}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tab{padding:11px 14px;font-size:.71rem;font-weight:700;color:var(--text3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tc{display:none;padding:16px}.tc.on{display:block}
+.ns{margin-bottom:18px}
+.ns-title{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.ns-title::before{content:'';width:3px;height:12px;background:var(--accent);border-radius:2px}
+.ncard{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:14px;font-size:.81rem;line-height:1.75;color:var(--text2)}
+.ncard ul{padding-left:16px}.ncard li{margin-bottom:5px}.ncard strong{color:var(--text);font-weight:700}
+.formula{background:var(--bg3);border:1px solid rgba(168,85,247,.3);border-radius:10px;padding:10px 14px;margin:6px 0;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--accent2)}
+.math-box{background:var(--bg3);border:1px solid rgba(16,217,136,.25);border-radius:10px;padding:11px;margin:6px 0;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--green);text-align:center;line-height:1.7}
+.hi-box{background:rgba(251,191,36,.07);border-left:3px solid var(--yellow);padding:9px 13px;border-radius:0 10px 10px 0;font-size:.79rem;color:var(--text2);margin:8px 0;line-height:1.6}
+.tip-box{background:rgba(168,85,247,.06);border:1px solid rgba(168,85,247,.2);border-radius:12px;padding:11px;margin:8px 0;font-size:.78rem;color:var(--text2)}.tip-box strong{color:var(--accent)}
+.mcq-hdr{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px 14px;margin-bottom:12px}
+.mcq-scr{font-family:'JetBrains Mono',monospace;font-size:.88rem;font-weight:700;color:var(--accent)}
+.mcq-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px}
+.mcq-q{font-size:.84rem;font-weight:600;color:var(--text);line-height:1.65;margin-bottom:12px}
+.mcq-opts{display:flex;flex-direction:column;gap:7px}
+.mcq-opt{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:10px 13px;cursor:pointer;font-size:.79rem;color:var(--text2);transition:all .2s;display:flex;align-items:center;gap:10px}
+.mcq-opt:hover:not(.disabled){border-color:var(--accent);color:var(--text);background:rgba(168,85,247,.06)}
+.mcq-opt.correct{background:rgba(16,217,136,.1);border-color:var(--green);color:var(--green)}
+.mcq-opt.wrong{background:rgba(244,63,94,.1);border-color:var(--red);color:var(--red)}
+.mcq-opt.disabled{cursor:default}
+.opt-lbl{width:26px;height:26px;border-radius:8px;flex-shrink:0;background:rgba(168,85,247,.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:var(--accent)}
+.mcq-exp{margin-top:10px;padding:10px;border-radius:10px;background:rgba(168,85,247,.05);border:1px solid rgba(168,85,247,.18);font-size:.75rem;color:var(--text2);line-height:1.6;display:none}.mcq-exp.show{display:block}
+.num-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px}
+.num-title{font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:10px;line-height:1.5}
+.num-sol{background:var(--bg3);border-radius:10px;padding:13px;font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--green);white-space:pre-line;line-height:1.75}
+.num-tag{display:inline-block;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.28);border-radius:7px;padding:2px 9px;font-size:.62rem;font-weight:700;color:var(--accent);margin-bottom:8px}
+.lqa-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px}
+.lqa-badge{display:inline-flex;padding:3px 10px;border-radius:8px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.lqa-badge.m3{background:rgba(16,217,136,.1);color:var(--green);border:1px solid rgba(16,217,136,.25)}
+.lqa-badge.m5{background:rgba(168,85,247,.1);color:var(--accent);border:1px solid rgba(168,85,247,.25)}
+.lqa-badge.m7{background:rgba(244,63,94,.1);color:var(--red);border:1px solid rgba(244,63,94,.25)}
+.lqa-q{font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:10px;line-height:1.5}
+.lqa-ans{font-size:.79rem;color:var(--text2);line-height:1.85;white-space:pre-line}
+.ai-pg{display:flex;flex-direction:column;height:calc(100vh - 130px)}
+.chat-hd{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--surface)}
+.ai-av{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.ai-name{font-size:.87rem;font-weight:700;color:var(--text)}.ai-st{font-size:.64rem;color:var(--green);display:flex;align-items:center;gap:4px}
+.ai-st::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green)}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;border-radius:16px;padding:11px 14px;font-size:.81rem;line-height:1.65}
+.msg.u{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.a{background:var(--surface);border:1px solid var(--border);color:var(--text2);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.a .albl{font-size:.62rem;font-weight:700;color:var(--accent);margin-bottom:5px}
+.chat-bar{padding:10px 14px;background:var(--bg2);border-top:1px solid var(--border);display:flex;gap:8px;align-items:flex-end}
+.chat-inp{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:9px 13px;color:var(--text);font-size:.81rem;resize:none;outline:none;max-height:90px;transition:border-color .2s}.chat-inp:focus{border-color:var(--accent)}
+.chat-send{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;padding:9px 15px;cursor:pointer;color:#fff;font-size:.8rem;font-weight:700;transition:all .2s;white-space:nowrap}
+.chat-send:hover{transform:translateY(-1px);box-shadow:0 4px 16px var(--accent-glow)}
+.typing-ind{display:inline-flex;gap:4px;align-items:center}
+.typing-ind span{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:td 1.2s infinite}
+.typing-ind span:nth-child(2){animation-delay:.2s}.typing-ind span:nth-child(3){animation-delay:.4s}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-7px);opacity:1}}
+.api-notice{margin:10px 14px 0;padding:10px 13px;border-radius:12px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);font-size:.74rem;color:var(--yellow);display:flex;align-items:center;gap:8px}
+.fc-wrap{padding:16px;perspective:1200px}
+.fc-cat-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.fc-cat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:.71rem;font-weight:700;color:var(--text2);transition:.2s}
+.fc-cat.on{background:rgba(168,85,247,.12);border-color:var(--accent);color:var(--accent)}
+.flashcard{width:100%;max-width:440px;margin:0 auto;height:215px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.flashcard.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;backface-visibility:hidden;border:1px solid var(--border)}
+.fc-front-face{background:linear-gradient(135deg,var(--surface),var(--surface2))}
+.fc-back-face{background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(6,182,212,.08));border-color:var(--accent2);transform:rotateY(180deg)}
+.fc-type-lbl{font-size:.62rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.fc-front-txt{font-size:.9rem;font-weight:600;color:var(--text);line-height:1.5}
+.fc-back-txt{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--green);line-height:1.65}
+.fc-hint{font-size:.62rem;color:var(--text3);margin-top:12px}
+.fc-info{text-align:center;margin:12px 0;font-size:.72rem;color:var(--text3)}
+.fc-btns{display:flex;justify-content:center;gap:10px}
+.fc-btn{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 18px;cursor:pointer;font-size:.79rem;font-weight:700;color:var(--text2);transition:.2s}
+.fc-btn.g{border-color:var(--green);color:var(--green)}.fc-btn.g:hover{background:rgba(16,217,136,.1)}
+.fc-btn.r{border-color:var(--red);color:var(--red)}.fc-btn.r:hover{background:rgba(244,63,94,.1)}
+.fc-sc-row{display:flex;justify-content:center;gap:24px;margin-top:12px}
+.fc-sc{text-align:center;font-size:.7rem;color:var(--text3)}.fc-sc-val{font-size:1.1rem;font-weight:800;font-family:'JetBrains Mono',monospace}
+.test-cfg{padding:16px}.tog-group{margin-bottom:16px}
+.tog-label{font-size:.71rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.tog-opts{display:flex;flex-wrap:wrap;gap:7px}
+.tog-opt{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:7px 13px;cursor:pointer;font-size:.78rem;font-weight:600;color:var(--text2);transition:.2s}
+.tog-opt.on{background:rgba(168,85,247,.1);border-color:var(--accent);color:var(--accent)}
+.start-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:14px;padding:14px;color:#fff;font-size:.92rem;font-weight:800;cursor:pointer;font-family:'DM Serif Display',serif;transition:.2s;margin-top:6px}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--accent-glow)}
+.test-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.test-tmr{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:5px 12px;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--yellow)}
+.test-pb{height:5px;background:var(--bg3);border-radius:3px;margin-bottom:14px;overflow:hidden}
+.test-pbf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.end-btn{background:none;border:none;color:var(--red);cursor:pointer;font-size:.78rem;font-weight:600}
+.nxt-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;padding:12px;color:#fff;font-size:.88rem;font-weight:700;cursor:pointer;margin-top:14px;transition:.2s}
+.nxt-btn:hover{transform:translateY(-1px)}
+.res-wrap{padding:30px 20px;text-align:center}.res-emoji{font-size:3.5rem;margin-bottom:10px}
+.res-pct{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--accent)}.res-detail{font-size:.85rem;color:var(--text2);margin:6px 0 24px}
+.res-btns{display:flex;gap:10px}
+.res-btn{flex:1;padding:12px;border-radius:12px;cursor:pointer;font-size:.85rem;font-weight:700;transition:.2s;border:none}
+.res-btn.prim{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.res-btn.sec{background:var(--surface);border:1px solid var(--border);color:var(--text)}.res-btn:hover{transform:translateY(-1px)}
+.dash-grid{padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.dash-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px}.dash-card.full{grid-column:1/-1}
+.dash-icon{font-size:1.4rem;margin-bottom:5px}.dash-val{font-family:'DM Serif Display',serif;font-size:1.6rem;margin-bottom:2px}
+.dash-lbl{font-size:.62rem;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.cprog-row{margin-bottom:10px}.cprog-top{display:flex;justify-content:space-between;font-size:.71rem;color:var(--text2);margin-bottom:4px}
+.cprog-bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.cprog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .8s}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:72px;margin-top:8px}.bar-i{flex:1;border-radius:5px 5px 0 0}
+.weak-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.78rem}.weak-item:last-child{border:none}
+.weak-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.srch-bar{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+.srch-bar input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:.85rem}.srch-bar input::placeholder{color:var(--text3)}
+.srch-res{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:.2s}.srch-res:hover{border-color:var(--accent)}
+.sr-t{font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:2px}.sr-m{font-size:.65rem;color:var(--accent)}.sr-s{font-size:.74rem;color:var(--text2);margin-top:4px;line-height:1.5}
+.srch-tag{display:inline-block;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.7rem;color:var(--text2);margin:3px;transition:.2s}
+.srch-tag:hover{border-color:var(--accent);color:var(--accent)}
+.set-section{padding:0 16px;margin-bottom:16px}
+.set-label{font-size:.68rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.set-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--border)}.set-row:last-child{border:none}
+.set-name{font-size:.84rem;font-weight:600;color:var(--text)}.set-desc{font-size:.68rem;color:var(--text3);margin-top:2px}
+.toggle{width:44px;height:24px;border-radius:12px;background:var(--bg3);border:1px solid var(--border);cursor:pointer;position:relative;transition:.3s}
+.toggle.on{background:var(--accent);border-color:var(--accent)}
+.toggle::after{content:'';width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:.3s;box-shadow:0 2px 6px rgba(0,0,0,.3)}.toggle.on::after{left:22px}
+.si-btn{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:5px 11px;color:var(--accent);font-size:.72rem;font-weight:700;cursor:pointer;transition:.2s}.si-btn:hover{background:rgba(168,85,247,.1)}
+.sd-btn{background:rgba(244,63,94,.07);border:1px solid rgba(244,63,94,.25);border-radius:9px;padding:5px 11px;color:var(--red);font-size:.72rem;font-weight:700;cursor:pointer}
+.api-inp{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-size:.78rem;font-family:'JetBrains Mono',monospace;outline:none;margin-top:8px;transition:border-color .2s}.api-inp:focus{border-color:var(--accent)}
+.mdl-sel{width:100%;margin-top:8px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-size:.78rem;outline:none}
+.save-api-btn{width:100%;margin-top:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:11px;padding:11px;color:#fff;font-size:.84rem;font-weight:700;cursor:pointer;transition:.2s}.save-api-btn:hover{opacity:.9;transform:translateY(-1px)}
+.ai-tip{margin-top:10px;padding:10px;border-radius:10px;background:rgba(16,217,136,.06);border:1px solid rgba(16,217,136,.18);font-size:.72rem;color:var(--text2);line-height:1.6}.ai-tip a{color:var(--green);font-weight:600}
+.overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px}.overlay.off{display:none}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:26px;width:100%;max-width:380px;animation:pgin .3s ease}
+.modal-t{font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:3px}.modal-s{font-size:.78rem;color:var(--text3);margin-bottom:20px}
+.f-row{margin-bottom:13px}.f-lbl{font-size:.72rem;font-weight:700;color:var(--text2);margin-bottom:5px;display:block}
+.f-inp{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:10px 13px;color:var(--text);font-size:.84rem;outline:none;transition:border-color .2s}.f-inp:focus{border-color:var(--accent)}
+.f-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;padding:12px;color:#fff;font-size:.88rem;font-weight:800;cursor:pointer;margin-bottom:10px;font-family:'DM Serif Display',serif;transition:.2s}.f-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px var(--accent-glow)}
+.f-div{text-align:center;font-size:.72rem;color:var(--text3);margin:8px 0}
+.g-btn{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px;color:var(--text);font-size:.84rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:.2s}.g-btn:hover{border-color:var(--accent)}
+.f-sw{text-align:center;font-size:.76rem;color:var(--text3);margin-top:14px}.f-sw a{color:var(--accent);font-weight:700;cursor:pointer}
+.close-x{float:right;background:none;border:none;color:var(--text3);cursor:pointer;font-size:1.1rem;margin-top:-3px}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 18px;font-size:.78rem;color:var(--text);z-index:3000;white-space:nowrap;box-shadow:0 8px 40px rgba(0,0,0,.5);display:none;animation:pgin .3s ease}
+.toast.show{display:block}.toast.ok{border-color:var(--green);color:var(--green)}.toast.err{border-color:var(--red);color:var(--red)}
+@media(max-width:360px){.hero-h1{font-size:1.75rem}.stats-row{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="spl-icon">📐</div><div class="spl-title">MathMaster 11</div><div class="spl-sub">CBSE Class 11 Mathematics</div><div class="spl-bar"><div class="spl-fill"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="overlay off" id="authModal"><div class="modal">
+  <button class="close-x" onclick="closeAuth()">&#x2715;</button>
+  <div id="loginForm"><div class="modal-t">Welcome Back &#x1F44B;</div><div class="modal-s">Sign in to save your progress</div>
+    <div class="f-row"><label class="f-lbl">Email</label><input type="email" class="f-inp" placeholder="student@email.com"></div>
+    <div class="f-row"><label class="f-lbl">Password</label><input type="password" class="f-inp" placeholder="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;"></div>
+    <button class="f-btn" onclick="doLogin()">Sign In</button>
+    <div class="f-div">or continue with</div>
+    <button class="g-btn" onclick="doLogin()">&#x1F310; Continue with Google</button>
+    <div class="f-sw">No account? <a onclick="toggleAuth()">Sign Up Free</a></div>
+  </div>
+  <div id="signupForm" style="display:none"><div class="modal-t">Join Free &#x1F680;</div><div class="modal-s">Create your student account</div>
+    <div class="f-row"><label class="f-lbl">Full Name</label><input type="text" class="f-inp" placeholder="Arjun Sharma"></div>
+    <div class="f-row"><label class="f-lbl">Email</label><input type="email" class="f-inp" placeholder="arjun@email.com"></div>
+    <div class="f-row"><label class="f-lbl">Password</label><input type="password" class="f-inp" placeholder="Create password"></div>
+    <button class="f-btn" onclick="doLogin()">Create Account</button>
+    <div class="f-div">or</div>
+    <button class="g-btn" onclick="doLogin()">&#x1F310; Google Sign Up</button>
+    <div class="f-sw">Have account? <a onclick="toggleAuth()">Sign In</a></div>
+  </div>
+</div></div>
+<nav class="navbar">
+  <div class="nav-brand" onclick="go('home')"><div class="nav-icon-box">&#x1F4D0;</div>MathMaster</div>
+  <div class="nav-right">
+    <button class="nbtn" onclick="toggleTheme()"><span id="thIco">&#x2600;&#xFE0F;</span><span id="thTxt">Light</span></button>
+    <button class="nbtn" id="authBtn" onclick="openAuth()">&#x1F464; <span id="authTxt">Login</span></button>
+  </div>
+</nav>
+<div class="pg on" id="pg-home">
+  <div class="hero">
+    <div class="hero-orb1"></div><div class="hero-orb2"></div>
+    <div class="mf" style="top:15px;left:25px">&#x222B;</div>
+    <div class="mf" style="top:35px;right:55px;animation-delay:.5s;font-size:.9rem">&#x2211;</div>
+    <div class="mf" style="bottom:45px;right:25px;animation-delay:1s">&#x221A;</div>
+    <div class="mf" style="bottom:18px;left:45px;animation-delay:1.5s;font-size:.8rem">&#x3C0;</div>
+    <div class="hero-chip"><span class="pdot"></span>CBSE 2024-25 Syllabus</div>
+    <h1 class="hero-h1">Master <span class="g">Mathematics</span><br>Score 100/100</h1>
+    <p class="hero-p">Complete NCERT coverage &middot; AI Math Solver &middot; MCQs &middot; Flashcards &middot; Practice Tests &middot; Step-by-step Solutions</p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n">16</div><div class="stat-l">Chapters</div></div>
+      <div class="stat"><div class="stat-n">600+</div><div class="stat-l">Problems</div></div>
+      <div class="stat"><div class="stat-n">&#x1F916;</div><div class="stat-l">AI Ready</div></div>
+      <div class="stat"><div class="stat-n">Free</div><div class="stat-l">Forever</div></div>
+    </div>
+    <div class="qa-grid">
+      <div class="qa" onclick="go('ai')"><div class="qa-icon">&#x1F916;</div><div class="qa-t">AI Math Solver</div><div class="qa-s">Step-by-step solutions</div><div class="qa-arr">&#x2192;</div></div>
+      <div class="qa" onclick="go('test')"><div class="qa-icon">&#x1F4DD;</div><div class="qa-t">Practice Test</div><div class="qa-s">Auto-generated MCQs</div><div class="qa-arr">&#x2192;</div></div>
+      <div class="qa" onclick="go('flash')"><div class="qa-icon">&#x1F0CF;</div><div class="qa-t">Flashcards</div><div class="qa-s">Formulas &amp; theorems</div><div class="qa-arr">&#x2192;</div></div>
+      <div class="qa" onclick="go('dash')"><div class="qa-icon">&#x1F4CA;</div><div class="qa-t">Dashboard</div><div class="qa-s">Track your progress</div><div class="qa-arr">&#x2192;</div></div>
+    </div>
+  </div>
+  <div class="sec-hd" style="margin-top:10px">All 16 Chapters</div>
+  <div class="ch-list" id="chapterList"></div>
+  <div style="height:16px"></div>
+</div>
+<div class="pg" id="pg-chapter">
+  <div class="ch-hero" id="chHero">
+    <div class="ch-hero-back"></div><div class="ch-hero-glow"></div>
+    <button class="ch-back-btn" onclick="go('home')">&#x2190; Back</button>
+    <div class="ch-hero-formula" id="chFormula">f(x)</div>
+    <div class="ch-hero-emoji" id="chEmoji">&#x1F4D0;</div>
+    <div class="ch-hero-title" id="chTitle">Chapter</div>
+    <div class="ch-hero-sub" id="chSub">Loading...</div>
+    <div class="ch-actions">
+      <button class="ch-act-btn" onclick="markDone()">&#x2713; Mark Done</button>
+      <button class="ch-act-btn" onclick="toggleBM()">&#x1F516; Bookmark</button>
+      <button class="ch-act-btn" onclick="shareChapter()">&#x2197; Share</button>
+    </div>
+  </div>
+  <div class="tabs-bar">
+    <button class="tab on" onclick="swTab(this,'t-notes')">&#x1F4CB; Short Notes</button>
+    <button class="tab" onclick="swTab(this,'t-detail')">&#x1F4D6; Detailed</button>
+    <button class="tab" onclick="swTab(this,'t-mcq')">&#x1F3AF; MCQs</button>
+    <button class="tab" onclick="swTab(this,'t-num')">&#x1F522; Problems</button>
+    <button class="tab" onclick="swTab(this,'t-lqa')">&#x270D; Long Q&amp;A</button>
+  </div>
+  <div class="tc on" id="t-notes"></div>
+  <div class="tc" id="t-detail"></div>
+  <div class="tc" id="t-mcq"></div>
+  <div class="tc" id="t-num"></div>
+  <div class="tc" id="t-lqa"></div>
+</div>
+<div class="pg" id="pg-ai" style="padding-bottom:0">
+  <div class="ai-pg">
+    <div class="chat-hd">
+      <div class="ai-av">&#x1F9EE;</div>
+      <div><div class="ai-name">AI Math Tutor</div><div class="ai-st">Online &middot; CBSE Expert</div></div>
+      <button onclick="clearChat()" style="margin-left:auto;background:none;border:none;color:var(--text3);cursor:pointer;font-size:.75rem">Clear</button>
+    </div>
+    <div id="apiNotice" class="api-notice" style="display:none">&#x26A0;&#xFE0F; Settings mein OpenRouter API key add karo AI enable karne ke liye</div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg a"><div class="albl">&#x1F9EE; Math AI</div>Namaste! &#x1F64F; Main aapka CBSE Class 11 Mathematics AI tutor hoon!<br><br>Mujhse pooch sakte ho:<br>&#x2022; Sets, Relations, Functions<br>&#x2022; Trigonometry ke sawal<br>&#x2022; Permutation &amp; Combination<br>&#x2022; Calculus &#x2014; Limits &amp; Derivatives<br>&#x2022; Coordinate Geometry<br>&#x2022; Statistics &amp; Probability<br><br>Koi bhi problem step-by-step solve karunga! &#x1F4D0;&#x2728;</div>
+    </div>
+    <div class="chat-bar">
+      <textarea class="chat-inp" id="chatInp" placeholder="Math ka koi bhi sawal pooch..." rows="1" onkeydown="chatKey(event)"></textarea>
+      <button class="chat-send" onclick="sendMsg()">Solve &#x2191;</button>
+    </div>
+  </div>
+</div>
+<div class="pg" id="pg-flash">
+  <div class="sec-hd" style="padding-top:14px">&#x1F0CF; Math Flashcards</div>
+  <div class="fc-wrap">
+    <div class="fc-cat-row" id="fcCats">
+      <div class="fc-cat on" onclick="setFcCat(this,'all')">All</div>
+      <div class="fc-cat" onclick="setFcCat(this,'formula')">Formulas</div>
+      <div class="fc-cat" onclick="setFcCat(this,'theorem')">Theorems</div>
+      <div class="fc-cat" onclick="setFcCat(this,'identity')">Identities</div>
+      <div class="fc-cat" onclick="setFcCat(this,'definition')">Definitions</div>
+    </div>
+    <div class="flashcard" id="theCard" onclick="flipCard()">
+      <div class="fc-face fc-front-face">
+        <div class="fc-type-lbl" id="fcTypeLbl">Formula</div>
+        <div class="fc-front-txt" id="fcFront">Loading...</div>
+        <div class="fc-hint">Tap to see answer</div>
+      </div>
+      <div class="fc-face fc-back-face">
+        <div class="fc-type-lbl">Answer &#x2713;</div>
+        <div class="fc-back-txt" id="fcBack">...</div>
+      </div>
+    </div>
+    <div class="fc-info" id="fcInfo">Card 1 of 25</div>
+    <div class="fc-btns">
+      <button class="fc-btn r" onclick="fcAction(false)">&#x2717; Skip</button>
+      <button class="fc-btn" onclick="fcPrev()">&#x2190; Back</button>
+      <button class="fc-btn g" onclick="fcAction(true)">&#x2713; Got it</button>
+    </div>
+    <div class="fc-sc-row">
+      <div class="fc-sc"><div class="fc-sc-val" id="fcGot" style="color:var(--green)">0</div><div>Got It</div></div>
+      <div class="fc-sc"><div class="fc-sc-val" id="fcSkip" style="color:var(--red)">0</div><div>Skipped</div></div>
+      <div class="fc-sc"><div class="fc-sc-val" id="fcLeft" style="color:var(--accent)">0</div><div>Left</div></div>
+    </div>
+  </div>
+</div>
+<div class="pg" id="pg-test">
+  <div id="testCfg">
+    <div class="sec-hd" style="padding-top:14px">&#x1F4DD; Practice Test Generator</div>
+    <div class="test-cfg">
+      <div class="tog-group"><div class="tog-label">Chapter</div><div class="tog-opts" id="tChOpts"></div></div>
+      <div class="tog-group"><div class="tog-label">No. of Questions</div>
+        <div class="tog-opts"><div class="tog-opt" onclick="selOpt(this,'tNum')">5</div><div class="tog-opt on" onclick="selOpt(this,'tNum')">10</div><div class="tog-opt" onclick="selOpt(this,'tNum')">20</div><div class="tog-opt" onclick="selOpt(this,'tNum')">Full (50)</div></div>
+      </div>
+      <div class="tog-group"><div class="tog-label">Difficulty</div>
+        <div class="tog-opts"><div class="tog-opt" onclick="selOpt(this,'tDiff')">Easy</div><div class="tog-opt on" onclick="selOpt(this,'tDiff')">Medium</div><div class="tog-opt" onclick="selOpt(this,'tDiff')">Hard</div><div class="tog-opt" onclick="selOpt(this,'tDiff')">Mixed</div></div>
+      </div>
+      <div class="tog-group"><div class="tog-label">Timer</div>
+        <div class="tog-opts"><div class="tog-opt" onclick="selOpt(this,'tTime')">No Timer</div><div class="tog-opt on" onclick="selOpt(this,'tTime')">15 min</div><div class="tog-opt" onclick="selOpt(this,'tTime')">30 min</div><div class="tog-opt" onclick="selOpt(this,'tTime')">1 hour</div></div>
+      </div>
+      <button class="start-btn" onclick="startTest()">&#x1F680; Generate &amp; Start Test</button>
+    </div>
+  </div>
+  <div id="testActive" style="display:none;padding:14px">
+    <div class="test-hdr">
+      <span style="font-size:.78rem;color:var(--text2)">Q <span id="tQN">1</span>/<span id="tQT">10</span></span>
+      <span class="test-tmr" id="tClock">15:00</span>
+      <button class="end-btn" onclick="endTest()">End Test</button>
+    </div>
+    <div class="test-pb"><div class="test-pbf" id="tProg" style="width:10%"></div></div>
+    <div id="tQArea"></div>
+    <button class="nxt-btn" onclick="testNext()">Next Question &#x2192;</button>
+  </div>
+  <div id="testResult" style="display:none">
+    <div class="res-wrap">
+      <div class="res-emoji" id="rEmoji">&#x1F3C6;</div>
+      <div class="res-pct" id="rPct">80%</div>
+      <div class="res-detail" id="rDetail">8/10 correct</div>
+      <div class="res-btns">
+        <button class="res-btn prim" onclick="resetTest()">&#x1F504; Try Again</button>
+        <button class="res-btn sec" onclick="go('home')">&#x1F3E0; Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg" id="pg-dash">
+  <div class="sec-hd" style="padding-top:14px">&#x1F4CA; My Progress</div>
+  <div class="dash-grid">
+    <div class="dash-card"><div class="dash-icon">&#x1F4DA;</div><div class="dash-val" style="color:var(--accent)" id="dDone">0</div><div class="dash-lbl">Chapters Done</div></div>
+    <div class="dash-card"><div class="dash-icon">&#x1F3AF;</div><div class="dash-val" style="color:var(--green)" id="dAcc">0%</div><div class="dash-lbl">Test Accuracy</div></div>
+    <div class="dash-card"><div class="dash-icon">&#x23F1;&#xFE0F;</div><div class="dash-val" style="color:var(--yellow)" id="dTime">18h</div><div class="dash-lbl">Study Time</div></div>
+    <div class="dash-card"><div class="dash-icon">&#x1F525;</div><div class="dash-val" style="color:var(--orange)" id="dStreak">5</div><div class="dash-lbl">Day Streak</div></div>
+    <div class="dash-card full"><div style="font-size:.82rem;font-weight:700;margin-bottom:12px;color:var(--text)">Chapter-wise Progress</div><div id="chProgList"></div></div>
+    <div class="dash-card full">
+      <div style="font-size:.82rem;font-weight:700;margin-bottom:4px;color:var(--text)">Test Performance</div>
+      <div style="font-size:.7rem;color:var(--text3);margin-bottom:8px">Last 5 tests</div>
+      <div class="bar-chart" id="barChart"></div>
+      <div style="display:flex;gap:6px;margin-top:4px" id="barLabels"></div>
+    </div>
+    <div class="dash-card full"><div style="font-size:.82rem;font-weight:700;margin-bottom:10px;color:var(--text)">&#x26A0;&#xFE0F; Weak Chapters</div><div id="weakList"></div></div>
+  </div>
+</div>
+<div class="pg" id="pg-search">
+  <div class="sec-hd" style="padding-top:14px">&#x1F50D; Search</div>
+  <div style="padding:0 16px">
+    <div class="srch-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="srchInp" placeholder="Search topics, formulas, theorems..." oninput="doSearch(this.value)">
+    </div>
+    <div style="margin-bottom:10px;font-size:.72rem;color:var(--text3)">Popular searches:</div>
+    <div style="margin-bottom:14px">
+      <span class="srch-tag" onclick="qs('Sets')">Sets</span><span class="srch-tag" onclick="qs('Trigonometry')">Trigonometry</span><span class="srch-tag" onclick="qs('Limits')">Limits</span><span class="srch-tag" onclick="qs('Permutation')">Permutation</span><span class="srch-tag" onclick="qs('Binomial')">Binomial Theorem</span><span class="srch-tag" onclick="qs('Parabola')">Parabola</span><span class="srch-tag" onclick="qs('Sequence')">AP &amp; GP</span><span class="srch-tag" onclick="qs('Probability')">Probability</span>
+    </div>
+    <div id="srchResults"><div style="text-align:center;padding:30px;color:var(--text3);font-size:.8rem">Start typing to search...</div></div>
+  </div>
+</div>
+<div class="pg" id="pg-settings">
+  <div class="sec-hd" style="padding-top:14px">&#x2699;&#xFE0F; Settings</div>
+  <div class="set-section"><div class="set-label">App Preferences</div>
+    <div class="set-card">
+      <div class="set-row"><div class="set-info"><div class="set-name">Dark Mode</div><div class="set-desc">Switch between dark and light theme</div></div><div class="toggle on" id="darkTgl" onclick="toggleTheme()"></div></div>
+      <div class="set-row"><div class="set-info"><div class="set-name">Daily Reminders</div><div class="set-desc">Get daily math revision notification</div></div><div class="toggle" onclick="this.classList.toggle('on');toast('Reminder '+(this.classList.contains('on')?'enabled':'disabled')+'!')"></div></div>
+      <div class="set-row"><div class="set-info"><div class="set-name">Offline Mode</div><div class="set-desc">Cache notes for offline reading</div></div><div class="toggle" onclick="this.classList.toggle('on');toast('Notes cached!','ok')"></div></div>
+      <div class="set-row"><div class="set-info"><div class="set-name">Formula Highlighting</div><div class="set-desc">Highlight key formulas in notes</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+    </div>
+  </div>
+  <div class="set-section"><div class="set-label">&#x1F916; OpenRouter AI Setup</div>
+    <div class="set-card" style="padding:15px">
+      <div class="set-name">API Key</div><div class="set-desc" style="font-size:.7rem;color:var(--text3);margin-top:3px">Required for AI Math Solver</div>
+      <input type="password" class="api-inp" id="apiKeyInp" placeholder="sk-or-v1-xxxxxxxxxxxxxxxxxxxxxxxx">
+      <div class="set-name" style="margin-top:10px">AI Model</div>
+      <select class="mdl-sel" id="modelSel">
+        <option value="openai/gpt-4o-mini">GPT-4o Mini (Fast &middot; Recommended)</option>
+        <option value="openai/gpt-4o">GPT-4o (Best Quality)</option>
+        <option value="anthropic/claude-3-haiku">Claude 3 Haiku</option>
+        <option value="google/gemini-flash-1.5">Gemini 1.5 Flash</option>
+        <option value="meta-llama/llama-3.1-8b-instruct:free">Llama 3.1 8B (Free)</option>
+        <option value="mistralai/mistral-7b-instruct:free">Mistral 7B (Free)</option>
+      </select>
+      <button class="save-api-btn" onclick="saveKey()">&#x1F4BE; Save API Key</button>
+      <div class="ai-tip">&#x1F4A1; Free key lo <a href="#">openrouter.ai</a> se. Llama &amp; Mistral bilkul FREE hain!<br>Aapki key sirf browser mein store hoti hai &#x2014; secure! &#x1F512;</div>
+    </div>
+  </div>
+  <div class="set-section"><div class="set-label">Data &amp; Export</div>
+    <div class="set-card">
+      <div class="set-row"><div class="set-info"><div class="set-name">Export Notes (PDF)</div><div class="set-desc">Download chapter notes as PDF</div></div><button class="si-btn" onclick="toast('PDF export coming soon!','ok')">Export</button></div>
+      <div class="set-row"><div class="set-info"><div class="set-name">Share App</div><div class="set-desc">Share with classmates</div></div><button class="si-btn" onclick="shareApp()">Share</button></div>
+      <div class="set-row"><div class="set-info"><div class="set-name">Reset All Progress</div><div class="set-desc">Clear all saved data</div></div><button class="sd-btn" onclick="resetProgress()">Reset</button></div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:20px;font-size:.7rem;color:var(--text3)">MathMaster 11 v2.0 &middot; Made for CBSE Students &#x1F1EE;&#x1F1F3;<br><span style="color:var(--accent)">Free &amp; Open Source</span></div>
+</div>
+<nav class="bnav">
+  <div class="bni on" id="bn-home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home<div class="bni-dot"></div></div>
+  <div class="bni" id="bn-search" onclick="go('search')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Search<div class="bni-dot"></div></div>
+  <div class="bni" id="bn-ai" onclick="go('ai')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 17.93V18a1 1 0 0 0-2 0v1.93A8 8 0 0 1 4.07 13H6a1 1 0 0 0 0-2H4.07A8 8 0 0 1 11 4.07V6a1 1 0 0 0 2 0V4.07A8 8 0 0 1 19.93 11H18a1 1 0 0 0 0 2h1.93A8 8 0 0 1 13 19.93z"/></svg>AI<div class="bni-dot"></div></div>
+  <div class="bni" id="bn-dash" onclick="go('dash')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>Progress<div class="bni-dot"></div></div>
+  <div class="bni" id="bn-settings" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94zM12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>Settings<div class="bni-dot"></div></div>
+</nav>
+<script>
+const CHAPTERS=[
+  {id:1,name:"Sets",emoji:"🔵",topics:10,color:"#a855f7,#06b6d4",formula:"A∪B=?"},
+  {id:2,name:"Relations & Functions",emoji:"🔗",topics:12,color:"#06b6d4,#10d988",formula:"f(x)→y"},
+  {id:3,name:"Trigonometric Functions",emoji:"📐",topics:14,color:"#f43f5e,#fb923c",formula:"sin²x+cos²x=1"},
+  {id:4,name:"Principle of Math Induction",emoji:"🔄",topics:6,color:"#10d988,#a855f7",formula:"P(k)→P(k+1)"},
+  {id:5,name:"Complex Numbers & Quadratics",emoji:"ℂ",topics:13,color:"#fbbf24,#f43f5e",formula:"z=a+bi, i²=-1"},
+  {id:6,name:"Linear Inequalities",emoji:"⚖️",topics:8,color:"#a855f7,#ec4899",formula:"ax+b>c"},
+  {id:7,name:"Permutations & Combinations",emoji:"🎲",topics:10,color:"#06b6d4,#a855f7",formula:"nPr & nCr"},
+  {id:8,name:"Binomial Theorem",emoji:"∑",topics:9,color:"#10d988,#06b6d4",formula:"(a+b)ⁿ"},
+  {id:9,name:"Sequences & Series",emoji:"📈",topics:11,color:"#fb923c,#fbbf24",formula:"Sn=n/2[2a+(n-1)d]"},
+  {id:10,name:"Straight Lines",emoji:"📏",topics:12,color:"#ec4899,#a855f7",formula:"y=mx+c"},
+  {id:11,name:"Conic Sections",emoji:"🌀",topics:14,color:"#06b6d4,#10d988",formula:"x²/a²+y²/b²=1"},
+  {id:12,name:"Introduction to 3D Geometry",emoji:"🧊",topics:8,color:"#a855f7,#f43f5e",formula:"d=√(x²+y²+z²)"},
+  {id:13,name:"Limits & Derivatives",emoji:"∂",topics:13,color:"#10d988,#06b6d4",formula:"lim(x→a) f(x)"},
+  {id:14,name:"Mathematical Reasoning",emoji:"🧠",topics:7,color:"#fbbf24,#fb923c",formula:"p∧q, p∨q, ~p"},
+  {id:15,name:"Statistics",emoji:"📊",topics:10,color:"#06b6d4,#a855f7",formula:"σ=√(Σ(x-x̄)²/n)"},
+  {id:16,name:"Probability",emoji:"🎯",topics:9,color:"#10d988,#ec4899",formula:"P(A)=n(A)/n(S)"}
+];
+
+const CC={
+  1:{
+    shortNotes:{
+      defs:["Set: A well-defined collection of distinct objects","Element: Each object in a set, denoted by ∈","Empty Set (Φ): A set with no elements","Universal Set (U): Superset of all sets under consideration","Subset (A⊆B): Every element of A is also in B","Power Set P(A): Set of all subsets of A","Union A∪B: All elements in A or B or both","Intersection A∩B: Elements common to both A and B","Complement A': Elements in U but not in A","Disjoint Sets: A∩B = Φ (no common elements)"],
+      formulas:["n(A∪B) = n(A) + n(B) - n(A∩B)","n(A∪B∪C) = n(A)+n(B)+n(C) - n(A∩B)-n(B∩C)-n(A∩C) + n(A∩B∩C)","Number of subsets = 2ⁿ (n = no. of elements)","Number of proper subsets = 2ⁿ - 1","A - B = A∩B'  (Set Difference)","Symmetric Difference A△B = (A-B)∪(B-A)"],
+      proofs:["De Morgan 1: (A∪B)' = A'∩B'","De Morgan 2: (A∩B)' = A'∪B'","Commutative: A∪B = B∪A, A∩B = B∩A","Associative: (A∪B)∪C = A∪(B∪C)","Distributive: A∪(B∩C) = (A∪B)∩(A∪C)"],
+      points:["Roster form: List elements {1,2,3,4}","Set-builder form: {x : x is natural, x < 5}","Equal sets have exactly same elements","Equivalent sets have same cardinality n(A)=n(B)","Null set Φ is subset of every set","Every set is subset of itself (A⊆A)"]
+    },
+    mcqs:[
+      {q:"If A={1,2,3} and B={2,3,4}, then A∩B = ?",opts:["{1,2,3,4}","{2,3}","{1,4}","{1,2,3}"],ans:1,exp:"A∩B contains elements common to both sets. Common elements of {1,2,3} and {2,3,4} are 2 and 3. So A∩B = {2,3}."},
+      {q:"Number of subsets of {a,b,c,d} is:",opts:["8","12","16","14"],ans:2,exp:"Number of subsets = 2ⁿ where n = number of elements. n=4, so 2⁴ = 16 subsets."},
+      {q:"If n(A)=5, n(B)=7, n(A∩B)=3, then n(A∪B)=?",opts:["7","9","12","15"],ans:1,exp:"n(A∪B) = n(A)+n(B)-n(A∩B) = 5+7-3 = 9."},
+      {q:"De Morgan's Law: (A∪B)' = ?",opts:["A'∪B'","A∩B","A'∩B'","A∪B"],ans:2,exp:"De Morgan's First Law: (A∪B)' = A'∩B'. Complement of union = intersection of complements."},
+      {q:"Null set Φ is a subset of:",opts:["No set","Every set","Only Universal Set","Only non-empty sets"],ans:1,exp:"Null set (empty set) Φ is a subset of every set. This is a fundamental property of set theory."},
+      {q:"If A={1,2,...,10} then n(P(A)) = ?",opts:["10","100","512","1024"],ans:3,exp:"Power set P(A) has 2ⁿ elements. Here n=10, so n(P(A)) = 2¹⁰ = 1024."}
+    ],
+    numericals:[
+      {title:"In a class of 100 students: 60 play cricket, 50 play football, 30 play both. How many play at least one?",tag:"Union Formula",sol:"Given: n(C)=60, n(F)=50, n(C∩F)=30\n\nn(C∪F) = n(C) + n(F) - n(C∩F)\n= 60 + 50 - 30\n= 80\n\n✅ Answer: 80 students play at least one game"},
+      {title:"In a survey of 100 people: 60 read English, 40 read Hindi, 20 read both. Find who read neither.",tag:"Complement",sol:"n(E)=60, n(H)=40, n(E∩H)=20, Total=100\n\nn(E∪H) = 60+40-20 = 80\n\nNeither = Total - n(E∪H)\n= 100 - 80 = 20\n\n✅ Answer: 20 people read neither"}
+    ],
+    lqa:[
+      {type:"5 Mark",badge:"m5",q:"State and prove De Morgan's Laws with example.",a:"De Morgan's Laws:\nLaw 1: (A∪B)' = A'∩B'\nLaw 2: (A∩B)' = A'∪B'\n\nProof of Law 1:\nLet x ∈ (A∪B)'\n⟹ x ∉ (A∪B)\n⟹ x ∉ A and x ∉ B\n⟹ x ∈ A' and x ∈ B'\n⟹ x ∈ A'∩B'\nThus (A∪B)' ⊆ A'∩B' ...(1)\n\nConversely, let x ∈ A'∩B'\n⟹ x ∈ A' and x ∈ B'\n⟹ x ∉ A and x ∉ B\n⟹ x ∉ (A∪B) ⟹ x ∈ (A∪B)'\nThus A'∩B' ⊆ (A∪B)' ...(2)\n\nFrom (1)&(2): (A∪B)' = A'∩B' Proved ✓\n\nExample: U={1,2,3,4,5}, A={1,2,3}, B={3,4,5}\nA∪B={1,2,3,4,5}, (A∪B)'=Φ\nA'={4,5}, B'={1,2}, A'∩B'=Φ ✓"},
+      {type:"3 Mark",badge:"m3",q:"Write all subsets of {1,2,3}.",a:"Set A={1,2,3}, n(A)=3\nTotal subsets = 2³ = 8\n\nAll subsets:\n1. Φ (empty set)\n2. {1}\n3. {2}\n4. {3}\n5. {1,2}\n6. {1,3}\n7. {2,3}\n8. {1,2,3} (the set itself)"}
+    ],
+    detail:`<div class="ns"><div class="ns-title">Types of Sets</div><div class="ncard"><strong>Empty/Null Set (Φ):</strong> No elements. e.g., {x: x²+1=0, x∈R}<br><br><strong>Singleton Set:</strong> Exactly one element. e.g., {5}<br><br><strong>Finite Set:</strong> Countable elements. e.g., {1,2,3,4,5}<br><br><strong>Infinite Set:</strong> Uncountable. e.g., N={1,2,3,...}<br><br><strong>Equal Sets:</strong> A=B if same elements<br><br><strong>Power Set P(A):</strong> All subsets. n(P(A))=2ⁿ</div></div>
+    <div class="ns"><div class="ns-title">Set Operations</div><div class="math-box">A={1,2,3,4,5}  B={3,4,5,6,7}\nA∪B={1,2,3,4,5,6,7}\nA∩B={3,4,5}\nA-B={1,2}  B-A={6,7}\nA△B={1,2,6,7}</div></div>
+    <div class="hi-box">⭐ Board Tip: For 3 sets always use the full n(A∪B∪C) formula. Draw a Venn diagram first!</div>`
+  },
+  3:{
+    shortNotes:{
+      defs:["Angle: Measure of rotation from initial to terminal side","Radian: Angle subtended at centre when arc = radius","180° = π radians (key conversion)","sin θ = P/H, cos θ = B/H, tan θ = P/B","ASTC Rule: All/Sin/Tan/Cos positive in 1st/2nd/3rd/4th quadrant","Period of sin and cos: 2π | Period of tan and cot: π"],
+      formulas:["sin²θ + cos²θ = 1","1 + tan²θ = sec²θ","1 + cot²θ = cosec²θ","sin(A+B) = sinA cosB + cosA sinB","cos(A+B) = cosA cosB - sinA sinB","tan(A+B) = (tanA+tanB)/(1-tanA·tanB)","sin 2A = 2 sinA cosA","cos 2A = cos²A - sin²A = 1-2sin²A = 2cos²A-1","sinC+sinD = 2sin((C+D)/2)cos((C-D)/2)","sinC-sinD = 2cos((C+D)/2)sin((C-D)/2)"],
+      proofs:["sin(-x) = -sinx [odd function]","cos(-x) = cosx [even function]","sin(π-x) = sinx | cos(π-x) = -cosx","sin(π+x) = -sinx | cos(π+x) = -cosx"],
+      points:["sin30=1/2, cos30=√3/2, tan30=1/√3","sin45=1/√2, cos45=1/√2, tan45=1","sin60=√3/2, cos60=1/2, tan60=√3","sin90=1, cos90=0, sin0=0, cos0=1","Lyman(UV):n→1, Balmer(Visible):n→2, Paschen(IR):n→3","Domain sinx,cosx = R; Range = [-1,1]"]
+    },
+    mcqs:[
+      {q:"sin²θ + cos²θ = ?",opts:["0","1","2","-1"],ans:1,exp:"This is the Pythagorean identity. sin²θ + cos²θ = 1 for all values of θ. Most fundamental trig identity."},
+      {q:"Value of sin(30°) is:",opts:["√3/2","1/2","1/√2","√3"],ans:1,exp:"Standard value: sin(30°) = 1/2. Remember: sin0=0, sin30=1/2, sin45=1/√2, sin60=√3/2, sin90=1."},
+      {q:"tan(45°) = ?",opts:["0","1/√3","1","√3"],ans:2,exp:"tan(45°) = sin45°/cos45° = (1/√2)/(1/√2) = 1."},
+      {q:"Period of sin(x) is:",opts:["π","2π","π/2","4π"],ans:1,exp:"The period of sin(x) and cos(x) is 2π. After every 2π radians, the function repeats."},
+      {q:"cos(A+B) equals:",opts:["cosA+cosB","cosA·cosB+sinA·sinB","cosA·cosB-sinA·sinB","sinA·cosB+cosA·sinB"],ans:2,exp:"cos(A+B) = cosA·cosB - sinA·sinB. This is the standard compound angle formula for cosine."}
+    ],
+    numericals:[
+      {title:"Find the value of sin(75°)",tag:"Compound Angle",sol:"sin(75°) = sin(45° + 30°)\n\nUsing sin(A+B) = sinA cosB + cosA sinB:\n= sin45° cos30° + cos45° sin30°\n= (1/√2)(√3/2) + (1/√2)(1/2)\n= √3/(2√2) + 1/(2√2)\n= (√3+1)/(2√2)\n= (√6+√2)/4\n\n✅ Answer: sin75° = (√6+√2)/4"},
+      {title:"Prove: sin(60°+A) - sin(60°-A) = sinA",tag:"Sum-to-Product",sol:"LHS = sin(60°+A) - sin(60°-A)\n\nUsing sinC-sinD = 2cos((C+D)/2)sin((C-D)/2):\nC=60°+A, D=60°-A\n(C+D)/2 = 60°, (C-D)/2 = A\n\nLHS = 2cos(60°)·sin(A)\n= 2 × (1/2) × sinA\n= sinA = RHS ✓"}
+    ],
+    lqa:[
+      {type:"5 Mark",badge:"m5",q:"Prove: cos(A+B) = cosA·cosB - sinA·sinB from first principles.",a:"Proof using Unit Circle:\n\nConsider unit circle, O at origin.\nLet OP make angle A, OQ make angle B.\nP=(cosA, sinA) and Q=(cosB, sinB)\n\nPQ² = (cosA-cosB)² + (sinA-sinB)²\n= cos²A - 2cosAcosB + cos²B + sin²A - 2sinAsinB + sin²B\n= 2 - 2(cosAcosB + sinAsinB) ...(1)\n\nAlso PQ² = (cos(A-B)-1)² + sin²(A-B)\n= 2 - 2cos(A-B) ...(2)\n\nFrom (1) and (2):\ncos(A-B) = cosAcosB + sinAsinB\n\nReplacing B with -B:\ncos(A+B) = cosA·cos(-B) + sinA·sin(-B)\n= cosA·cosB - sinA·sinB ✓"}
+    ],
+    detail:`<div class="ns"><div class="ns-title">Standard Values Table</div><div class="math-box">Angle:   0°     30°    45°    60°    90°\nsin:     0     1/2   1/√2  √3/2    1\ncos:     1    √3/2  1/√2   1/2     0\ntan:     0    1/√3    1     √3     ∞</div></div>
+    <div class="ns"><div class="ns-title">All Key Identities</div>
+      <div class="formula">sin²θ + cos²θ = 1 → Fundamental</div>
+      <div class="formula">sec²θ = 1 + tan²θ → From dividing by cos²θ</div>
+      <div class="formula">cosec²θ = 1 + cot²θ → From dividing by sin²θ</div>
+      <div class="formula">sin2θ = 2sinθcosθ = 2tanθ/(1+tan²θ)</div>
+      <div class="formula">cos2θ = cos²θ-sin²θ = 2cos²θ-1 = 1-2sin²θ</div>
+    </div>
+    <div class="hi-box">⭐ ASTC Rule: 1st quadrant—All +ve, 2nd—Sin +ve, 3rd—Tan +ve, 4th—Cos +ve</div>`
+  },
+  13:{
+    shortNotes:{
+      defs:["Limit: Value that f(x) approaches as x→a","LHL: lim(x→a⁻) f(x) (from left)","RHL: lim(x→a⁺) f(x) (from right)","Limit exists only if LHL = RHL","Derivative: f'(x) = lim(h→0) [f(x+h)-f(x)]/h","Indeterminate form: 0/0 or ∞/∞ — needs simplification"],
+      formulas:["lim(x→0) sinx/x = 1  [Most Important!]","lim(x→0) tanx/x = 1","lim(x→0) (1-cosx)/x² = 1/2","lim(x→a) (xⁿ-aⁿ)/(x-a) = naⁿ⁻¹","d/dx(xⁿ) = nxⁿ⁻¹  [Power Rule]","d/dx(sinx) = cosx","d/dx(cosx) = -sinx","d/dx(tanx) = sec²x","d/dx(UV) = UV' + VU'  [Product Rule]","d/dx(U/V) = (VU'-UV')/V²  [Quotient Rule]"],
+      proofs:["d/dx(sinx) = cosx — derived from first principles","d/dx(constant) = 0","d/dx(xⁿ) = nxⁿ⁻¹ — Power rule proof","Chain Rule: d/dx[f(g(x))] = f'(g(x))·g'(x)"],
+      points:["For polynomial limits: direct substitution works","For 0/0 form: factorize, then cancel (x-a)","lim(x→0) sinx/x = 1 is used in many problems","Algebra of limits: sum, product, quotient rules","Derivative measures instantaneous rate of change","Tangent slope = f'(x₀) at point x₀"]
+    },
+    mcqs:[
+      {q:"lim(x→0) sinx/x = ?",opts:["0","1","∞","undefined"],ans:1,exp:"lim(x→0) sinx/x = 1. This is a standard fundamental result in calculus. Must be memorized!"},
+      {q:"d/dx(x⁵) = ?",opts:["x⁴","5x⁴","5x⁵","4x⁴"],ans:1,exp:"Power Rule: d/dx(xⁿ) = nxⁿ⁻¹. So d/dx(x⁵) = 5·x⁴ = 5x⁴."},
+      {q:"d/dx(sinx) = ?",opts:["cosx","-cosx","sinx","-sinx"],ans:0,exp:"d/dx(sinx) = cosx. Standard derivative that must be memorized along with d/dx(cosx) = -sinx."},
+      {q:"Product rule: d/dx(UV) = ?",opts:["(dU/dx)(dV/dx)","U(dV/dx)+V(dU/dx)","V(dU/dx)-U(dV/dx)","UV"],ans:1,exp:"Product Rule: (UV)' = UV' + VU'. Read as 'first times derivative of second plus second times derivative of first'."},
+      {q:"lim(x→2) (x²-4)/(x-2) = ?",opts:["0","2","4","Undefined"],ans:2,exp:"Factor: (x²-4)/(x-2) = (x+2)(x-2)/(x-2) = (x+2). As x→2: 2+2 = 4."}
+    ],
+    numericals:[
+      {title:"Find derivative of f(x) = x³ + 3x² - 5x + 7",tag:"Power Rule",sol:"f(x) = x³ + 3x² - 5x + 7\n\nUsing power rule d/dx(xⁿ) = nxⁿ⁻¹:\nd/dx(x³) = 3x²\nd/dx(3x²) = 6x\nd/dx(-5x) = -5\nd/dx(7) = 0\n\nf'(x) = 3x² + 6x - 5\n\n✅ Answer: f'(x) = 3x² + 6x - 5"},
+      {title:"Evaluate: lim(x→0) sin3x/x",tag:"Standard Limits",sol:"lim(x→0) sin3x/x\n\nMultiply & divide by 3:\n= lim(x→0) [sin3x/(3x)] × 3\n\nLet u=3x; as x→0, u→0:\n= 3 × lim(u→0) [sinu/u]\n= 3 × 1 = 3\n\n✅ Answer: lim(x→0) sin3x/x = 3"}
+    ],
+    lqa:[
+      {type:"5 Mark",badge:"m5",q:"Derive d/dx(sinx) = cosx from first principles.",a:"Using First Principles:\nf(x) = sinx\n\nf'(x) = lim(h→0) [f(x+h) - f(x)] / h\n= lim(h→0) [sin(x+h) - sinx] / h\n\nUsing sinC-sinD = 2cos((C+D)/2)sin((C-D)/2):\n= lim(h→0) [2cos(x+h/2)·sin(h/2)] / h\n= lim(h→0) cos(x+h/2) × [sin(h/2)/(h/2)]\n\nAs h→0:\n• cos(x+h/2) → cosx\n• sin(h/2)/(h/2) → 1\n\n∴ f'(x) = cosx × 1 = cosx\n\nd/dx(sinx) = cosx  ✓  Proved!"}
+    ],
+    detail:`<div class="ns"><div class="ns-title">Algebra of Limits</div><div class="math-box">If lim f(x)=L and lim g(x)=M as x→a:\nlim[f(x)±g(x)] = L±M\nlim[f(x)·g(x)] = L·M\nlim[f(x)/g(x)] = L/M (M≠0)\nlim[k·f(x)] = k·L</div></div>
+    <div class="ns"><div class="ns-title">Standard Limits (MUST Memorize!)</div>
+      <div class="formula">lim(x→0) sinx/x = 1</div>
+      <div class="formula">lim(x→0) tanx/x = 1</div>
+      <div class="formula">lim(x→0) (1-cosx)/x² = 1/2</div>
+      <div class="formula">lim(x→a) (xⁿ-aⁿ)/(x-a) = naⁿ⁻¹</div>
+    </div>
+    <div class="hi-box">⭐ For 0/0 form: Always factorize first! e.g., (x²-4)/(x-2) = (x+2)(x-2)/(x-2) = x+2</div>`
+  }
+};
+
+const FC_DATA=[
+  {type:"Formula",cat:"formula",front:"Quadratic Formula",back:"x = [-b ± √(b²-4ac)] / 2a\nFor ax² + bx + c = 0"},
+  {type:"Formula",cat:"formula",front:"AP — nth term formula",back:"aₙ = a + (n-1)d\na=first term, d=common difference"},
+  {type:"Formula",cat:"formula",front:"AP — Sum formula",back:"Sₙ = n/2 [2a + (n-1)d]\nSₙ = n/2 [First term + Last term]"},
+  {type:"Formula",cat:"formula",front:"GP — nth term",back:"aₙ = a·rⁿ⁻¹\na=first term, r=common ratio"},
+  {type:"Formula",cat:"formula",front:"GP — Sum formula",back:"Sₙ = a(rⁿ-1)/(r-1) for r≠1\nS∞ = a/(1-r) for |r|<1"},
+  {type:"Formula",cat:"formula",front:"Binomial General Term",back:"Tᵣ₊₁ = ⁿCr · aⁿ⁻ʳ · bʳ\nIn expansion of (a+b)ⁿ"},
+  {type:"Formula",cat:"formula",front:"Distance Formula",back:"d = √[(x₂-x₁)² + (y₂-y₁)²]\nBetween points (x₁,y₁) and (x₂,y₂)"},
+  {type:"Formula",cat:"formula",front:"Slope of line",back:"m = (y₂-y₁)/(x₂-x₁)\nSlope-intercept: y = mx + c"},
+  {type:"Formula",cat:"formula",front:"nCr Formula",back:"ⁿCr = n! / [r!(n-r)!]\nAlso: ⁿCr = ⁿCₙ₋ᵣ"},
+  {type:"Formula",cat:"formula",front:"Mean, Variance, SD",back:"x̄ = Σxᵢ/n\nσ² = Σ(xᵢ-x̄)²/n\nσ = √variance"},
+  {type:"Theorem",cat:"theorem",front:"Mathematical Induction",back:"Step 1: Prove P(1) true\nStep 2: Assume P(k) true\nStep 3: Prove P(k+1) true\n→ P(n) true for all n∈N"},
+  {type:"Theorem",cat:"theorem",front:"Binomial Middle Term",back:"(n even): Middle term = T(n/2+1)\n(n odd): Two middle terms T(n+1)/2 and T(n+3)/2"},
+  {type:"Theorem",cat:"theorem",front:"Fundamental Theorem of Algebra",back:"Every polynomial of degree n≥1 has exactly n roots (real or complex)"},
+  {type:"Identity",cat:"identity",front:"Pythagorean Identities",back:"sin²θ + cos²θ = 1\nsec²θ - tan²θ = 1\ncosec²θ - cot²θ = 1"},
+  {type:"Identity",cat:"identity",front:"sin(A+B) and sin(A-B)",back:"sin(A+B) = sinAcosB + cosAsinB\nsin(A-B) = sinAcosB - cosAsinB"},
+  {type:"Identity",cat:"identity",front:"cos(A+B) and cos(A-B)",back:"cos(A+B) = cosAcosB - sinAsinB\ncos(A-B) = cosAcosB + sinAsinB"},
+  {type:"Identity",cat:"identity",front:"Double Angle Formulas",back:"sin2A = 2sinAcosA\ncos2A = cos²A-sin²A = 1-2sin²A\ntan2A = 2tanA/(1-tan²A)"},
+  {type:"Identity",cat:"identity",front:"Sum-to-Product Formulas",back:"sinC+sinD = 2sin((C+D)/2)cos((C-D)/2)\nsinC-sinD = 2cos((C+D)/2)sin((C-D)/2)"},
+  {type:"Definition",cat:"definition",front:"Set — Roster vs Set-Builder",back:"Roster: {1,2,3,4,5}\nSet-builder: {x : x∈N, x≤5}\nBoth represent same set"},
+  {type:"Definition",cat:"definition",front:"Complex Number",back:"z = a + bi where i²=-1\n|z| = √(a²+b²) — Modulus\narg(z) = tan⁻¹(b/a) — Argument"},
+  {type:"Definition",cat:"definition",front:"Standard Parabola",back:"y²=4ax: opens right, focus (a,0)\nx²=4ay: opens up, focus (0,a)\nDirectrix: x=-a for y²=4ax"},
+  {type:"Definition",cat:"definition",front:"Standard Ellipse",back:"x²/a²+y²/b²=1 (a>b>0)\nFoci: (±c,0) where c²=a²-b²\nEccentricity e=c/a < 1"},
+  {type:"Definition",cat:"definition",front:"Derivative — First Principles",back:"f'(x) = lim(h→0) [f(x+h)-f(x)] / h\nRate of change of f at point x"},
+  {type:"Formula",cat:"formula",front:"Probability Addition Rule",back:"P(A∪B) = P(A)+P(B)-P(A∩B)\nFor mutually exclusive: P(A∩B)=0\nComplement: P(A')=1-P(A)"},
+  {type:"Formula",cat:"formula",front:"Section Formula — Internal",back:"P = [(mx₂+nx₁)/(m+n), (my₂+ny₁)/(m+n)]\nDivides (x₁,y₁)→(x₂,y₂) in ratio m:n"}
+];
+
+const SEARCH_DB=[
+  {t:"Sets — Union & Intersection",m:"Ch 1 · Sets",s:"A∪B contains all elements of A or B. A∩B has common elements. n(A∪B)=n(A)+n(B)-n(A∩B).",cid:1},
+  {t:"De Morgan's Laws",m:"Ch 1 · Sets",s:"(A∪B)'=A'∩B' and (A∩B)'=A'∪B'. Complement of union = intersection of complements.",cid:1},
+  {t:"Functions — Domain & Range",m:"Ch 2 · Relations & Functions",s:"Function maps each domain element to exactly one range element. Types: one-one, onto, bijection.",cid:2},
+  {t:"Trigonometric Identities",m:"Ch 3 · Trigonometry",s:"sin²θ+cos²θ=1, sec²θ=1+tan²θ. Compound: sin(A+B), cos(A+B), tan(A+B) formulas.",cid:3},
+  {t:"Standard Trig Values Table",m:"Ch 3 · Trigonometry",s:"sin30=1/2, cos30=√3/2, sin45=1/√2, sin60=√3/2, sin90=1, cos0=1. ASTC rule.",cid:3},
+  {t:"Mathematical Induction",m:"Ch 4 · PMI",s:"3 steps: Base case P(1), Assume P(k) true, Prove P(k+1) true. Used for all n∈N.",cid:4},
+  {t:"Complex Numbers — Modulus & Argument",m:"Ch 5 · Complex Numbers",s:"z=a+bi, i²=-1. |z|=√(a²+b²). Argand plane. De Moivre's theorem for powers.",cid:5},
+  {t:"Permutation nPr",m:"Ch 7 · P&C",s:"nPr = n!/(n-r)! = arrangements. nCr = n!/[r!(n-r)!] = selections. nCr = nCn-r.",cid:7},
+  {t:"Binomial Theorem General Term",m:"Ch 8 · Binomial",s:"(a+b)ⁿ = Σ ⁿCr·aⁿ⁻ʳ·bʳ. General term: Tᵣ₊₁=ⁿCr·aⁿ⁻ʳ·bʳ. Middle term depends on n.",cid:8},
+  {t:"AP and GP — Arithmetic & Geometric Progression",m:"Ch 9 · Sequences",s:"AP: aₙ=a+(n-1)d, Sₙ=n/2[2a+(n-1)d]. GP: aₙ=arⁿ⁻¹, Sₙ=a(rⁿ-1)/(r-1).",cid:9},
+  {t:"Straight Lines — Slope & Equations",m:"Ch 10 · Straight Lines",s:"Slope m=(y₂-y₁)/(x₂-x₁). Forms: y=mx+c, point-slope, intercept x/a+y/b=1, normal.",cid:10},
+  {t:"Parabola Ellipse Hyperbola — Conic Sections",m:"Ch 11 · Conics",s:"Parabola y²=4ax. Ellipse x²/a²+y²/b²=1. Hyperbola x²/a²-y²/b²=1. Circle x²+y²=r².",cid:11},
+  {t:"Limits — Standard Results",m:"Ch 13 · Limits",s:"lim(x→0)sinx/x=1. lim(x→0)tanx/x=1. For 0/0 form factorize and cancel.",cid:13},
+  {t:"Derivatives — Differentiation Rules",m:"Ch 13 · Derivatives",s:"Power rule d/dx(xⁿ)=nxⁿ⁻¹. Product rule UV'=UV'+VU'. d/dx(sinx)=cosx, d/dx(cosx)=-sinx.",cid:13},
+  {t:"Statistics — Mean Variance SD",m:"Ch 15 · Statistics",s:"Mean x̄=Σx/n. Variance σ²=Σ(x-x̄)²/n. Standard Deviation σ=√variance. Coefficient of variation.",cid:15},
+  {t:"Probability — Basic Rules",m:"Ch 16 · Probability",s:"P(A)=n(A)/n(S). P(A∪B)=P(A)+P(B)-P(A∩B). P(A')=1-P(A). Mutually exclusive events.",cid:16}
+];
+
+let isDark=true,loggedIn=false,currentCh=null;
+let progress=JSON.parse(localStorage.getItem('mm11p')||'{}');
+let bookmarks=JSON.parse(localStorage.getItem('mm11b')||'[]');
+let testScores=JSON.parse(localStorage.getItem('mm11t')||'[70,85,60,90,75]');
+let fcCat='all',fcFiltered=[],fcIdx=0,fcGot=0,fcSkip=0;
+let testQs=[],testCur=0,testSel=-1,testCorrect=0;
+let testTimer=null,testSecs=900;
+let mcqDone=0,mcqAnswered={};
+
+window.onload=()=>{
+  setTimeout(()=>document.getElementById('splash').classList.add('hide'),2100);
+  buildChapters();initFC();buildTestChOpts();buildDash();
+  const k=localStorage.getItem('orKey');
+  if(k)document.getElementById('apiKeyInp').value=k;
+  document.getElementById('modelSel').value=localStorage.getItem('orModel')||'openai/gpt-4o-mini';
+  checkApiKey();
+};
+
+function buildChapters(){
+  const el=document.getElementById('chapterList');
+  el.innerHTML=CHAPTERS.map(ch=>{
+    const p=progress[ch.id]||0,r=16,circ=2*Math.PI*r,off=circ-(p/100)*circ;
+    return `<div class="ch-item" onclick="openCh(${ch.id})">
+      <div class="ch-badge" style="background:linear-gradient(135deg,${ch.color.split(',')[0]}90,${ch.color.split(',')[1]}90)">${ch.emoji}</div>
+      <div class="ch-info"><div class="ch-name">${ch.name}</div><div class="ch-meta"><span>${ch.topics} topics</span><span>${p}% done</span></div></div>
+      <div class="ch-prog">
+        <svg width="38" height="38" viewBox="0 0 38 38">
+          <circle cx="19" cy="19" r="${r}" fill="none" stroke="var(--bg3)" stroke-width="3" stroke-dasharray="${circ}"/>
+          <circle cx="19" cy="19" r="${r}" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}" transform="rotate(-90 19 19)" style="transition:stroke-dashoffset .6s"/>
+        </svg>
+        <div class="ch-prog-txt">${p}%</div>
+      </div>
+      <div class="bm-star ${bookmarks.includes(ch.id)?'on':''}" onclick="bmToggle(event,${ch.id})">${bookmarks.includes(ch.id)?'⭐':'☆'}</div>
+    </div>`;
+  }).join('');
+}
+
+function bmToggle(e,id){
+  e.stopPropagation();
+  const i=bookmarks.indexOf(id);
+  if(i===-1)bookmarks.push(id);else bookmarks.splice(i,1);
+  localStorage.setItem('mm11b',JSON.stringify(bookmarks));
+  buildChapters();
+  toast(i===-1?'🔖 Bookmarked!':'Bookmark removed','ok');
+}
+
+function openCh(id){
+  currentCh=id;mcqDone=0;mcqAnswered={};
+  const ch=CHAPTERS.find(c=>c.id===id);
+  document.getElementById('chEmoji').textContent=ch.emoji;
+  document.getElementById('chTitle').textContent=ch.name;
+  document.getElementById('chSub').textContent=`Chapter ${id} · ${ch.topics} topics · ${progress[id]||0}% completed`;
+  document.getElementById('chFormula').textContent=ch.formula;
+  document.querySelector('.ch-hero-back').style.background=`linear-gradient(135deg,${ch.color.split(',')[0]}30,#070418)`;
+  populateTabs(id);go('chapter');
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i===0));
+  document.querySelectorAll('.tc').forEach((t,i)=>t.classList.toggle('on',i===0));
+}
+
+function populateTabs(id){
+  const d=CC[id],ch=CHAPTERS.find(c=>c.id===id);
+  if(d&&d.shortNotes){
+    const sn=d.shortNotes;
+    document.getElementById('t-notes').innerHTML=`
+      <div class="ns"><div class="ns-title">📌 Key Definitions</div><div class="ncard"><ul>${sn.defs.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+      <div class="ns"><div class="ns-title">📐 Important Formulas</div>${sn.formulas.map(f=>`<div class="formula">${f}</div>`).join('')}</div>
+      <div class="ns"><div class="ns-title">✏️ Key Results & Proofs</div>${(sn.proofs||[]).map(r=>`<div class="math-box">${r}</div>`).join('')}</div>
+      <div class="ns"><div class="ns-title">⭐ Important Points</div><div class="ncard"><ul>${sn.points.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>
+      <div class="tip-box"><strong>💡 Board Tip:</strong> CBSE always asks 1-2 proof questions per chapter. Learn all key proofs thoroughly.</div>
+      <button onclick="markDone()" style="width:100%;margin-top:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;padding:12px;color:#fff;font-weight:700;cursor:pointer;font-size:.88rem">✓ Mark Chapter as Completed</button>`;
+  } else {
+    document.getElementById('t-notes').innerHTML=`<div class="ncard">${ch.name} — Complete NCERT topics with all formulas, theorems.</div><div class="tip-box">🤖 Ask AI Tutor: "Explain ${ch.name} CBSE Class 11"</div>`;
+  }
+  document.getElementById('t-detail').innerHTML=(d&&d.detail?d.detail:'')+`<div class="tip-box" style="margin-top:12px"><strong>🤖 AI Help:</strong> Ask AI Math Solver for step-by-step explanation on any concept!</div>`;
+  const mcqs=d&&d.mcqs?d.mcqs:gMCQ(ch);
+  document.getElementById('t-mcq').innerHTML=`
+    <div class="mcq-hdr"><span style="font-size:.78rem;font-weight:700">${ch.emoji} ${ch.name}</span><span class="mcq-scr" id="mcqScr">0/${mcqs.length}</span></div>
+    ${mcqs.map((q,i)=>`<div class="mcq-card"><div class="mcq-q">Q${i+1}. ${q.q}</div>
+      <div class="mcq-opts" id="mo-${i}">${['A','B','C','D'].map((L,j)=>`<div class="mcq-opt" onclick="chkAns(${i},${j},${q.ans},${mcqs.length})"><div class="opt-lbl">${L}</div>${q.opts[j]}</div>`).join('')}</div>
+      <div class="mcq-exp" id="me-${i}">${q.exp}</div></div>`).join('')}`;
+  const nums=d&&d.numericals?d.numericals:gNum(ch);
+  document.getElementById('t-num').innerHTML=nums.map(n=>`<div class="num-card"><div class="num-tag">${n.tag}</div><div class="num-title">🔢 ${n.title}</div><div class="num-sol">${n.sol}</div></div>`).join('');
+  const lqa=d&&d.lqa?d.lqa:gLQA(ch);
+  document.getElementById('t-lqa').innerHTML=lqa.map(q=>`<div class="lqa-card"><div class="lqa-badge ${q.badge}">${q.type}</div><div class="lqa-q">Q. ${q.q}</div><div class="lqa-ans">${q.a}</div></div>`).join('');
+}
+
+function gMCQ(ch){return [{q:`Fundamental concept of ${ch.name}:`,opts:["Theory only","Problems only","Both theory and numericals","None"],ans:2,exp:"CBSE boards test both conceptual and problem-solving skills."},{q:"CBSE exam pattern includes:",opts:["MCQs only","Only long answers","MCQs, Short and Long answers","Fill in blanks only"],ans:2,exp:"CBSE includes all types: MCQs (1 mark), SA (2,3 marks), LA (5,6 marks)."}];}
+function gNum(ch){return [{title:`Practice Problem — ${ch.name}`,tag:"NCERT",sol:`Step 1: Identify given values\nStep 2: Choose the right formula\nStep 3: Substitute and solve with units\nStep 4: Write final answer\n\n✅ Ask AI Math Solver for complete solutions!`}];}
+function gLQA(ch){return [{type:"5 Mark",badge:"m5",q:`Explain the main theorem/concept of ${ch.name}.`,a:`Introduction: State the theorem clearly.\n\nStatement: Write formal mathematical statement.\n\nProof: Step-by-step proof.\n\nExample: Numerical application.\n\nConclusion: Significance in syllabus.\n\n(Use AI Math Solver for complete board-exam answers!)`}];}
+
+function chkAns(qi,chosen,correct,total){
+  if(mcqAnswered[qi])return;
+  mcqAnswered[qi]=true;
+  if(chosen===correct)mcqDone++;
+  document.getElementById('mcqScr').textContent=`${mcqDone}/${total}`;
+  document.querySelectorAll(`#mo-${qi} .mcq-opt`).forEach((o,i)=>{o.classList.add('disabled');if(i===correct)o.classList.add('correct');else if(i===chosen)o.classList.add('wrong');});
+  document.getElementById(`me-${qi}`).classList.add('show');
+}
+
+function swTab(btn,id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');document.getElementById(id).classList.add('on');mcqDone=0;
+}
+
+function markDone(){
+  if(!currentCh)return;
+  progress[currentCh]=100;localStorage.setItem('mm11p',JSON.stringify(progress));
+  buildChapters();toast('✅ Chapter marked as completed!','ok');
+  document.getElementById('chSub').textContent=`Chapter ${currentCh} · 100% completed`;
+}
+
+function toggleBM(){
+  if(!currentCh)return;
+  const i=bookmarks.indexOf(currentCh);
+  if(i===-1){bookmarks.push(currentCh);toast('🔖 Bookmarked!','ok');}else{bookmarks.splice(i,1);toast('Bookmark removed');}
+  localStorage.setItem('mm11b',JSON.stringify(bookmarks));buildChapters();
+}
+
+function shareChapter(){
+  const ch=CHAPTERS.find(c=>c.id===currentCh);
+  if(navigator.share)navigator.share({title:'MathMaster 11',text:`Studying ${ch?.name} on MathMaster CBSE!`});
+  else{navigator.clipboard.writeText(window.location.href);toast('Link copied!','ok');}
+}
+
+function checkApiKey(){const k=localStorage.getItem('orKey');const n=document.getElementById('apiNotice');if(n)n.style.display=k?'none':'flex';}
+function chatKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+
+async function sendMsg(){
+  const inp=document.getElementById('chatInp'),msg=inp.value.trim();
+  if(!msg)return;inp.value='';addMsg(msg,'u');
+  const typ=addTyping(),key=localStorage.getItem('orKey'),model=localStorage.getItem('orModel')||'openai/gpt-4o-mini';
+  if(!key){removeEl(typ);addMsg('⚠️ API key nahi mili!\n\nSettings mein OpenRouter API key add karo.\nopenrouter.ai pe FREE account banao.\n\nPhir main aapke saare Math doubts step-by-step solve karunga! 📐','a');return;}
+  try{
+    const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':`Bearer ${key}`,'HTTP-Referer':'https://mathmaster11.app','X-Title':'MathMaster 11 CBSE'},
+      body:JSON.stringify({model,max_tokens:900,messages:[
+        {role:'system',content:'You are an expert CBSE Class 11 Mathematics teacher from India. Explain in simple Hinglish (mix of Hindi and English). Always: 1) Show complete step-by-step working with each step numbered 2) State which formula is being used 3) Show substitution clearly 4) Verify the answer 5) Add exam tips where helpful. Use math notation clearly. Make it engaging with emojis. For proofs, show each logical step.'},
+        {role:'user',content:msg}
+      ]})
+    });
+    const data=await res.json();removeEl(typ);
+    addMsg(data.choices?.[0]?.message?.content||'Response nahi aaya. Dobara try karo.','a');
+  }catch(err){removeEl(typ);addMsg('❌ Connection error. API key aur internet check karo.','a');}
+}
+
+function addMsg(text,role){
+  const c=document.getElementById('chatMsgs'),d=document.createElement('div');
+  d.className=`msg ${role}`;
+  if(role==='a')d.innerHTML=`<div class="albl">🧮 Math AI</div>${text.replace(/\n/g,'<br>')}`;
+  else d.textContent=text;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;return d;
+}
+function addTyping(){
+  const c=document.getElementById('chatMsgs'),d=document.createElement('div');
+  d.className='msg a';d.id='typ';
+  d.innerHTML='<div class="albl">🧮 Math AI</div><div class="typing-ind"><span></span><span></span><span></span></div>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;return d;
+}
+function removeEl(el){if(el&&el.parentNode)el.parentNode.removeChild(el);}
+function clearChat(){document.getElementById('chatMsgs').innerHTML='<div class="msg a"><div class="albl">🧮 Math AI</div>Chat clear ho gayi! Naya math problem pooch. 📐</div>';}
+
+function setFcCat(el,cat){document.querySelectorAll('.fc-cat').forEach(c=>c.classList.remove('on'));el.classList.add('on');fcCat=cat;initFC();}
+function initFC(){
+  fcFiltered=fcCat==='all'?[...FC_DATA]:FC_DATA.filter(f=>f.cat===fcCat);
+  fcFiltered.sort(()=>Math.random()-.5);fcIdx=0;fcGot=0;fcSkip=0;updateFC();
+}
+function updateFC(){
+  if(!fcFiltered.length)return;
+  const c=fcFiltered[fcIdx%fcFiltered.length];
+  document.getElementById('fcTypeLbl').textContent=c.type;
+  document.getElementById('fcFront').textContent=c.front;
+  document.getElementById('fcBack').textContent=c.back;
+  document.getElementById('fcInfo').textContent=`Card ${fcIdx+1} of ${fcFiltered.length}`;
+  document.getElementById('fcGot').textContent=fcGot;
+  document.getElementById('fcSkip').textContent=fcSkip;
+  document.getElementById('fcLeft').textContent=fcFiltered.length-fcIdx;
+  document.getElementById('theCard').classList.remove('flipped');
+}
+function flipCard(){document.getElementById('theCard').classList.toggle('flipped');}
+function fcAction(got){
+  if(got)fcGot++;else fcSkip++;
+  fcIdx=(fcIdx+1)%fcFiltered.length;
+  if(fcIdx===0)toast(`Round done! Got ${fcGot}/${fcFiltered.length} 🎉`,'ok');
+  updateFC();
+}
+function fcPrev(){fcIdx=Math.max(0,fcIdx-1);updateFC();}
+
+function buildTestChOpts(){
+  const el=document.getElementById('tChOpts');
+  el.innerHTML=`<div class="tog-opt on" onclick="selOpt(this,'tCh')">All Chapters</div>`+CHAPTERS.slice(0,8).map(c=>`<div class="tog-opt" onclick="selOpt(this,'tCh')">${c.emoji} Ch ${c.id}</div>`).join('');
+}
+function selOpt(el,g){el.closest('.tog-opts').querySelectorAll('.tog-opt').forEach(o=>o.classList.remove('on'));el.classList.add('on');}
+function getAllMCQs(){const all=[];Object.values(CC).forEach(cd=>{if(cd.mcqs)all.push(...cd.mcqs);});return all;}
+
+function startTest(){
+  const all=getAllMCQs();
+  if(all.length<3){toast('Questions loading...','ok');return;}
+  testQs=[...all].sort(()=>Math.random()-.5).slice(0,10);
+  testCur=0;testSel=-1;testCorrect=0;
+  document.getElementById('testCfg').style.display='none';
+  document.getElementById('testActive').style.display='block';
+  document.getElementById('testResult').style.display='none';
+  document.getElementById('tQT').textContent=testQs.length;
+  testSecs=900;
+  if(testTimer)clearInterval(testTimer);
+  testTimer=setInterval(()=>{
+    testSecs--;
+    const m=Math.floor(testSecs/60).toString().padStart(2,'0'),s=(testSecs%60).toString().padStart(2,'0');
+    document.getElementById('tClock').textContent=`${m}:${s}`;
+    if(testSecs<=0)endTest();
+  },1000);
+  showTestQ();
+}
+function showTestQ(){
+  const q=testQs[testCur];
+  document.getElementById('tQN').textContent=testCur+1;
+  document.getElementById('tProg').style.width=`${((testCur+1)/testQs.length)*100}%`;
+  document.getElementById('tQArea').innerHTML=`<div class="mcq-card"><div class="mcq-q">Q${testCur+1}. ${q.q}</div>
+    <div class="mcq-opts">${['A','B','C','D'].map((L,i)=>`<div class="mcq-opt" onclick="selTA(this,${i})"><div class="opt-lbl">${L}</div>${q.opts[i]}</div>`).join('')}</div></div>`;
+  testSel=-1;
+}
+function selTA(el,idx){
+  document.querySelectorAll('#tQArea .mcq-opt').forEach(o=>{o.style.background='';o.style.borderColor='';});
+  el.style.background='rgba(168,85,247,.15)';el.style.borderColor='var(--accent)';testSel=idx;
+}
+function testNext(){
+  if(testSel===testQs[testCur].ans)testCorrect++;
+  testCur++;testSel=-1;
+  if(testCur>=testQs.length){endTest();return;}
+  showTestQ();
+}
+function endTest(){
+  if(testTimer)clearInterval(testTimer);
+  document.getElementById('testActive').style.display='none';
+  document.getElementById('testResult').style.display='block';
+  const pct=Math.round(testCorrect/testQs.length*100);
+  document.getElementById('rEmoji').textContent=pct>=90?'🏆':pct>=70?'🎯':pct>=50?'📚':'💪';
+  document.getElementById('rPct').textContent=pct+'%';
+  document.getElementById('rDetail').textContent=`${testCorrect}/${testQs.length} correct · ${pct>=70?'Excellent! 🎉':'Keep practicing! 📐'}`;
+  testScores.push(pct);if(testScores.length>5)testScores.shift();
+  localStorage.setItem('mm11t',JSON.stringify(testScores));
+  localStorage.setItem('mm11acc',Math.round(testScores.reduce((a,b)=>a+b,0)/testScores.length));
+  buildDash();
+}
+function resetTest(){
+  document.getElementById('testCfg').style.display='block';
+  document.getElementById('testActive').style.display='none';
+  document.getElementById('testResult').style.display='none';
+}
+
+function buildDash(){
+  const done=Object.values(progress).filter(v=>v>=100).length;
+  const acc=localStorage.getItem('mm11acc')||Math.round(testScores.reduce((a,b)=>a+b,0)/testScores.length)||0;
+  const dDone=document.getElementById('dDone');if(dDone)dDone.textContent=done;
+  const dAcc=document.getElementById('dAcc');if(dAcc)dAcc.textContent=acc+'%';
+  const cpl=document.getElementById('chProgList');
+  if(cpl)cpl.innerHTML=CHAPTERS.slice(0,8).map(ch=>{
+    const p=progress[ch.id]||0;
+    return `<div class="cprog-row"><div class="cprog-top"><span>${ch.emoji} ${ch.name.slice(0,28)}...</span><span>${p}%</span></div><div class="cprog-bar"><div class="cprog-fill" style="width:${p}%"></div></div></div>`;
+  }).join('');
+  const bc=document.getElementById('barChart'),bl=document.getElementById('barLabels');
+  if(bc&&testScores.length){
+    const cols=['#a855f7','#10d988','#fbbf24','#f43f5e','#06b6d4'];
+    bc.innerHTML=testScores.map((s,i)=>`<div class="bar-i" style="height:${s}%;background:linear-gradient(0deg,${cols[i%5]},${cols[i%5]}44)"></div>`).join('');
+    bl.innerHTML=testScores.map((_,i)=>`<div style="flex:1;text-align:center;font-size:.6rem;color:var(--text3)">T${i+1}</div>`).join('');
+  }
+  const wl=document.getElementById('weakList');
+  if(wl){
+    const weak=CHAPTERS.filter(ch=>(progress[ch.id]||0)<50).slice(0,4);
+    const cols=['#f43f5e','#fbbf24','#a855f7','#06b6d4'];
+    wl.innerHTML=weak.map((ch,i)=>`<div class="weak-item"><div class="weak-dot" style="background:${cols[i]}"></div><span>${ch.emoji} ${ch.name}</span><span style="margin-left:auto;font-size:.7rem;color:var(--text3)">${progress[ch.id]||0}%</span></div>`).join('')||'<div style="font-size:.78rem;color:var(--text3)">No weak chapters! Great job 🎉</div>';
+  }
+}
+
+function qs(q){document.getElementById('srchInp').value=q;doSearch(q);}
+function doSearch(q){
+  const el=document.getElementById('srchResults');
+  if(!q.trim()){el.innerHTML='<div style="text-align:center;padding:30px;color:var(--text3);font-size:.8rem">Start typing to search...</div>';return;}
+  const ql=q.toLowerCase();
+  const chMatch=CHAPTERS.filter(c=>c.name.toLowerCase().includes(ql)).map(c=>({t:c.name,m:`Chapter ${c.id}`,s:`Complete notes, MCQs, numericals, and long Q&A for ${c.name}.`,cid:c.id}));
+  const dbMatch=SEARCH_DB.filter(r=>r.t.toLowerCase().includes(ql)||r.s.toLowerCase().includes(ql)||r.m.toLowerCase().includes(ql));
+  const all=[...chMatch,...dbMatch].slice(0,12);
+  if(!all.length){el.innerHTML=`<div style="text-align:center;padding:30px;font-size:.8rem;color:var(--text3)">No results for "${q}"<br>Try AI Math Solver!</div>`;return;}
+  el.innerHTML=all.map(r=>`<div class="srch-res" onclick="openCh(${r.cid})"><div class="sr-t">${hl(r.t,q)}</div><div class="sr-m">${r.m}</div><div class="sr-s">${r.s}</div></div>`).join('');
+}
+function hl(text,q){return text.replace(new RegExp(`(${q})`,'gi'),'<mark style="background:rgba(168,85,247,.2);color:var(--accent);border-radius:3px;padding:0 2px">$1</mark>');}
+
+function saveKey(){
+  const k=document.getElementById('apiKeyInp').value.trim(),m=document.getElementById('modelSel').value;
+  localStorage.setItem('orKey',k);localStorage.setItem('orModel',m);
+  checkApiKey();toast(k?'✅ API key saved! AI ready.':'API key removed','ok');
+}
+function resetProgress(){
+  if(!confirm('Sab progress reset karna chahte ho? Ye undo nahi hoga!'))return;
+  progress={};bookmarks=[];localStorage.removeItem('mm11p');localStorage.removeItem('mm11b');
+  buildChapters();buildDash();toast('Progress reset ho gayi!');
+}
+function shareApp(){
+  if(navigator.share)navigator.share({title:'MathMaster 11 CBSE',text:'Best Class 11 Math app for CBSE students!'});
+  else{navigator.clipboard.writeText(window.location.href);toast('Link copied!','ok');}
+}
+
+function go(page){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.bni').forEach(b=>b.classList.remove('on'));
+  document.getElementById(`pg-${page}`).classList.add('on');
+  const bn=document.getElementById(`bn-${page}`);if(bn)bn.classList.add('on');
+  if(page==='dash')buildDash();
+  window.scrollTo(0,0);
+}
+function toggleTheme(){
+  isDark=!isDark;document.documentElement.setAttribute('data-theme',isDark?'dark':'light');
+  document.getElementById('thIco').textContent=isDark?'☀️':'🌙';
+  document.getElementById('thTxt').textContent=isDark?'Light':'Dark';
+  const t=document.getElementById('darkTgl');if(t)t.classList.toggle('on',isDark);
+}
+function openAuth(){if(loggedIn){toast('Logged in as Student 👋','ok');return;}document.getElementById('authModal').classList.remove('off');}
+function closeAuth(){document.getElementById('authModal').classList.add('off');}
+function toggleAuth(){
+  document.getElementById('loginForm').style.display=document.getElementById('loginForm').style.display==='none'?'':'none';
+  document.getElementById('signupForm').style.display=document.getElementById('signupForm').style.display==='none'?'':'none';
+}
+function doLogin(){
+  loggedIn=true;document.getElementById('authTxt').textContent='Student';
+  closeAuth();toast('Welcome! Padhai shuru karo! 📐','ok');
+}
+function toast(msg,type=''){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className=`toast show ${type}`;
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3000);
+}
+</script>
+</body>
+</html>
